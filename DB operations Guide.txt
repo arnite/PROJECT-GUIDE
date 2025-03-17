@@ -92,5 +92,5 @@
 | Pre-Save Middleware | schema.pre('save', function(next) { this.field = 'modified'; next(); }); |
 | Post-Save Middleware | schema.post('save', function(doc) { console.log('Saved:', doc); }); |
 
-------------------------------------------------------------
+--------------------------------------------------------------
 
