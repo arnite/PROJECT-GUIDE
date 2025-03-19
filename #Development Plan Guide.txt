@@ -1,3 +1,0 @@
-1. Create a development plan.
-2. Build the project, Follow the guides if neccessary
-3. Check the pre-deployment guide.
