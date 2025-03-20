@@ -1,3 +1,17 @@
+# Final Routine
+
+| Day      | Task                                      |
+|----------|------------------------------------------|
+| Sunday   | JavaScript Exercise, Business Logic Exercise |
+| Monday   | JavaScript Exercise, Business Logic Exercise |
+| Tuesday  | Backend Core Concepts                   |
+| Wednesday| Backend Core Concepts                   |
+| Thursday | DevOps Bootcamp                          |
+| Friday   | DevOps Bootcamp                          |
+| Saturday | DevOps Bootcamp                          |
+
+
+
 # 📌 Generic Development Plan Guide
 
 ## 🚀 Phase 1: Project Setup & Core Functionality (Days 1–5)
