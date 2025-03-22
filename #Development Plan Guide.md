@@ -2,8 +2,8 @@
 
 | Day      | Task                                      |
 |----------|------------------------------------------|
-| Sunday   | JavaScript Exercise, Business Logic Exercise |
-| Monday   | JavaScript Exercise, Business Logic Exercise |
+| Sunday   | JavaScript Exercise, Business Logic Exercise and DSA |
+| Monday   | JavaScript Exercise, Business Logic Exercise and DSA|
 | Tuesday  | Backend Core Concepts                   |
 | Wednesday| Backend Core Concepts                   |
 | Thursday | DevOps Bootcamp                          |
