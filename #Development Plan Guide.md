@@ -12,9 +12,9 @@
 
 
 
-# 📌 Generic Development Plan Guide
+# Generic Development Plan Guide
 
-## 🚀 Phase 1: Project Setup & Core Functionality (Days 1–5)
+## Phase 1: Project Setup & Core Functionality (Days 1–5)
 **Goal:** Establish the project foundation, database structure, authentication, and essential business logic.
 
 ### Day 1: Project Setup & Architecture
