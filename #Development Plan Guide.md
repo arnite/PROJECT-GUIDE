@@ -1,24 +1,15 @@
 # Weekly Routine
 
-| **Day**       | **Task**                                      |
-| ------------- | --------------------------------------------- |
-| **Monday**    | JavaScript Exercise and Backend Core Concepts |
-| **Tuesday**   | JavaScript Exercise and Backend Core Concepts |
-| **Wednesday** | JavaScript Exercise and Backend Core Concepts |
-| **Thursday**  | JavaScript Exercise and Backend Core Concepts |
-| **Friday**    | JavaScript Exercise and Backend Core Concepts |
-| **Saturday**  | JavaScript Exercise and Backend Core Concepts |
+| **Day**               | **Task**                                      |
+| --------------------- | --------------------------------------------- |
+| **Monday - Saturday** | JavaScript Exercise and Backend Core Concepts |
 
 # Future Weekly Routine (Second trimester)
 
-| **Day**       | **Task**                          |
-| ------------- | --------------------------------- |
-| **Monday**    | DSA Exercise and Backend Projects |
-| **Tuesday**   | DSA Exercise and Backend Projects |
-| **Wednesday** | DSA Exercise and Backend Projects |
-| **Thursday**  | DSA Exercise and Backend Projects |
-| **Friday**    | JavaScript Exercise               |
-| **Saturday**  | JavaScript Exercise               |
+| **Day**               | **Task**                          |
+| --------------------- | --------------------------------- |
+| **Monday - Thursday** | DSA Exercise and Backend Projects |
+| **Friday - Saturday** | JavaScript Exercise               |
 
 # Generic Development Plan Guide
 
