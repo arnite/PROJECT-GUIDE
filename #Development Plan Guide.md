@@ -1,105 +1,131 @@
-# Final Routine
+# Weekly Routine
 
-| Day      | Task                                      |
-|----------|------------------------------------------|
-| Monday   | JavaScript Exercise and DSA |
-| Tuesday   | JavaScript Exercise and DSA|
-| Wednesday  | JavaScript Exercise and DSA                   |
-| Thursday| Backend Core Concepts                   |
-| Friday | Backend Core Concepts                        |
-| Saturday   | Backend Core Concepts                          |
+| **Day**       | **Task**                                      |
+| ------------- | --------------------------------------------- |
+| **Monday**    | JavaScript Exercise and Backend Core Concepts |
+| **Tuesday**   | JavaScript Exercise and Backend Core Concepts |
+| **Wednesday** | JavaScript Exercise and Backend Core Concepts |
+| **Thursday**  | JavaScript Exercise and Backend Core Concepts |
+| **Friday**    | JavaScript Exercise and Backend Core Concepts |
+| **Saturday**  | JavaScript Exercise and Backend Core Concepts |
 
+# Future Weekly Routine (Second trimester)
 
-
+| **Day**       | **Task**                          |
+| ------------- | --------------------------------- |
+| **Monday**    | DSA Exercise and Backend Projects |
+| **Tuesday**   | DSA Exercise and Backend Projects |
+| **Wednesday** | DSA Exercise and Backend Projects |
+| **Thursday**  | DSA Exercise and Backend Projects |
+| **Friday**    | JavaScript Exercise               |
+| **Saturday**  | JavaScript Exercise               |
 
 # Generic Development Plan Guide
 
 ## Phase 1: Project Setup & Core Functionality (Days 1–5)
+
 **Goal:** Establish the project foundation, database structure, authentication, and essential business logic.
 
 ### Day 1: Project Setup & Architecture
+
 ✅ Initialize the project with relevant technologies (Node.js, Python, etc.).  
 ✅ Install essential dependencies.  
 ✅ Set up a scalable project structure:
 
 ```bash
-/src  
-├── /config        # Environment variables, DB connection  
-├── /models        # Database schemas  
-├── /routes        # API endpoints  
-├── /controllers   # Business logic  
-├── /services      # External integrations (AI, payments, etc.)  
-├── /middleware    # Authentication, error handling  
-├── /utils         # Helper functions  
-├── server.ts/js   # Entry point  
+/src
+├── /config        # Environment variables, DB connection
+├── /models        # Database schemas
+├── /routes        # API endpoints
+├── /controllers   # Business logic
+├── /services      # External integrations (AI, payments, etc.)
+├── /middleware    # Authentication, error handling
+├── /utils         # Helper functions
+├── server.ts/js   # Entry point
 ```
 
 ### Day 2: Database Design & Setup
+
 ✅ Choose SQL (PostgreSQL, MySQL) or NoSQL (MongoDB).  
 ✅ Define models/entities based on project needs.  
 ✅ Set up relationships, indexes, constraints, and validation rules.
 
 ### Day 3: Authentication & Security
+
 ✅ Implement JWT authentication (or OAuth if needed).  
 ✅ Secure passwords (bcrypt, Argon2).  
 ✅ Implement role-based access control (RBAC).  
 ✅ Set up security measures (CORS, rate limiting).
 
 ### Day 4: Core Business Logic
+
 ✅ Implement key CRUD operations for the main entities.  
 ✅ Establish relationships (e.g., users → posts, orders → payments).
 
 ### Day 5: Testing & Documentation
+
 ✅ Write unit tests using Jest or Mocha/Chai.  
 ✅ Generate API documentation (Swagger, Postman).
 
 ---
 
 ## 🤖 Phase 2: Advanced Features & Integrations (Days 6–14)
+
 **Goal:** Implement dynamic features, external integrations, and real-time interactions.
 
 ### Day 6-7: AI & Smart Features (Optional)
+
 ✅ Integrate AI-based recommendations if required.  
 ✅ Implement dynamic responses or automated insights.
 
 ### Day 8: Gamification & User Engagement (Optional)
+
 ✅ Add badges, streak tracking, or progress milestones.
 
 ### Day 9-10: Advanced Analytics & Notifications
+
 ✅ Implement analytics to track user trends.  
 ✅ Add real-time notifications (email, push, in-app alerts).
 
 ### Day 11-12: Background Tasks & Automation
+
 ✅ Use cron jobs or event queues (Kafka, RabbitMQ).  
 ✅ Automate periodic tasks (e.g., reminder emails).
 
 ### Day 13-14: Performance Optimization & Caching
+
 ✅ Optimize database queries with indexing.  
 ✅ Implement Redis caching for frequently accessed data.
 
 ---
 
 ## 🛠 Phase 3: Deployment, Security, & Scaling (Days 15–20)
+
 **Goal:** Prepare the project for production, ensure security, and optimize performance.
 
 ### Day 15-16: Testing & Security Enhancements
+
 ✅ Complete API documentation.  
 ✅ Conduct penetration testing & security audits.  
 ✅ Implement logging & monitoring (Prometheus, Grafana).
 
 ### Day 17: Deploy Backend
+
 ✅ Choose a hosting platform (AWS, Vercel, DigitalOcean).  
 ✅ Set up CI/CD pipeline for automated deployments.
 
 ### Day 18: Load Testing & Rate Limiting
+
 ✅ Test for scalability under high traffic loads.  
 ✅ Set up rate limiting to prevent API abuse.
 
 ### Day 19: End-to-End Testing & Bug Fixes
+
 ✅ Ensure API and frontend work smoothly together.  
 ✅ Fix performance bottlenecks.
 
 ### Day 20: Final Optimization & Launch 🚀
+
 ✅ Review logs for errors.  
 ✅ Final code cleanup & documentation updates.  
 ✅ Launch the project in production! 🎉
@@ -107,19 +133,21 @@
 ---
 
 ## ⏳ Total Time: 20 Days (Adjustable)
-- **5 Days → Core Setup**  
-- **9 Days → Features & Integrations**  
-- **6 Days → Deployment & Optimization**  
+
+- **5 Days → Core Setup**
+- **9 Days → Features & Integrations**
+- **6 Days → Deployment & Optimization**
 
 ✅ **Modular** → Can be adapted for any project.  
 ✅ **Scalable** → Supports performance & security best practices.  
-✅ **Customizable** → Adjust based on project complexity.  
+✅ **Customizable** → Adjust based on project complexity.
 
 ---
 
 ## 📌 How to Use This Guide:
-- Modify timelines & features based on project requirements.  
-- Add/remove steps based on team size & deadline constraints.  
-- Always prioritize security, documentation, and scalability.  
+
+- Modify timelines & features based on project requirements.
+- Add/remove steps based on team size & deadline constraints.
+- Always prioritize security, documentation, and scalability.
 
 🚀 **This guide ensures every project is well-structured and production-ready!**
