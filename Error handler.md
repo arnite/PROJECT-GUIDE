@@ -47,11 +47,7 @@ Define a global error handler (`errorController.js`) to manage all application e
 
 ### Features:
 
-- Differentiates between development and production modes.
-- Handles common database errors:
-  - `CastError` (invalid MongoDB ObjectId)
-  - Duplicate key errors (MongoDB unique constraint violations)
-  - Validation errors
+Differentiates between development and production modes.
 
 ### Implementation (`middleware/errorController.js`):
 
