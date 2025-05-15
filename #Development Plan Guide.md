@@ -6,11 +6,10 @@
 
 # Future Weekly Routine (Second trimester)
 
-| **Day**                  | **Task**                                   |
-| ------------------------ | ------------------------------------------ |
-| **Monday - Tuesday**     | Backend Projects & Job application         |
-| **Wednesday - Thursday** | DSA Exercise & Job application             |
-| **Friday - Saturday**    | Javasript Exercise & Backend core concepts |
+| **Day**               | **Task**                           |
+| --------------------- | ---------------------------------- |
+| **Monday - Thursday** | Backend Projects & Job application |
+| **Friday - Saturday** | DSA Exercise & Javasript Exercise  |
 
 # Generic Development Plan Guide
 
