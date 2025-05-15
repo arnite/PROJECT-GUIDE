@@ -9,7 +9,7 @@
 | **Day**               | **Task**                           |
 | --------------------- | ---------------------------------- |
 | **Monday - Thursday** | Backend Projects & Job application |
-| **Friday - Saturday** | DSA Exercise & Javasript Exercise  |
+| **Friday - Saturday** | DSA Exercise & Javascript Exercise |
 
 # Generic Development Plan Guide
 
