@@ -4,12 +4,12 @@
 | --------------------- | --------------------------------------------- |
 | **Monday - Saturday** | JavaScript Exercise and Backend Core Concepts |
 
-# Future Weekly Routine (Second trimester)
+Future Weekly Routine
 
-| **Day**               | **Task**                           |
-| --------------------- | ---------------------------------- |
-| **Monday - Thursday** | Backend Projects & Job application |
-| **Friday - Saturday** | DSA Exercise & Javascript Exercise |
+| **Day**               | **Task**                                           |
+| --------------------- | -------------------------------------------------- |
+| **Monday - Saturday** | Backend Projects & Backend - concept reinforcement |
+| **Friday - Saturday** | DSA Exercise & Javascript Exercise                 |
 
 # Generic Development Plan Guide
 
