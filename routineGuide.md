@@ -1,10 +1,4 @@
-# Weekly Routine
-
-| **Day**               | **Task**                                      |
-| --------------------- | --------------------------------------------- |
-| **Monday - Saturday** | JavaScript Exercise and Backend Core Concepts |
-
-Future Weekly Routine
+Weekly Routine
 
 | **Day**               | **Task**                                           |
 | --------------------- | -------------------------------------------------- |
