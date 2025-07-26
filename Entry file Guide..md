@@ -22,42 +22,23 @@
 
 - Use `express.json({ limit: '10kb' })` to parse request bodies and limit payload size.
 - Sanitize data against NoSQL injection (`express-mongo-sanitize`).
-- Sanitize data against XSS (`xss-clean`).
-- Prevent HTTP parameter pollution (`hpp`).
-- Enable response compression (`compression`).
+- Sanitize data against XSS .
+- Prevent HTTP parameter pollution.
+- Enable response compression.
 
 ## 6. Configure Logging (Development Mode Only)
 
 - Use `morgan('dev')` if `NODE_ENV` is set to `development`.
 
-## 7. Attach Request Timestamp (Optional)
+## 7. Define Routes
 
-- Create middleware to add `req.requestTime`.
-
-## 8. Define Test Routes
-
-- Create a base route (`/`) that returns a success message.
-- Implement redirection to API documentation (optional).
-
-## 9. Implement Payment Routes (if applicable)
-
-- Define `/success` and `/cancel` routes for handling payment responses.
-
-## 10. Define Main API Routes
-
-- Define main API endpoints for different resources (e.g., `user`, `goal`, `progress`).
-
-## 11. Handle Undefined Routes
+## 8. Handle Undefined Routes
 
 - Implement a catch-all route (`app.all('*')`) to handle non-existent endpoints.
 - Return a standardized error message using a custom error class.
 
-## 12. Implement Global Error Handling
+## 9. Implement Global Error Handling
 
 - Use a centralized error handling middleware to handle application-wide errors.
 
-## 13. Start the Server
-
-- Retrieve the port from environment variables.
-- Start the server using `app.listen(port)`.
-- Log a message confirming that the app is running.
+## 10. Start the Server
