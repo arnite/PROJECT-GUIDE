@@ -1,9 +1,9 @@
 Weekly Routine
 
-| **Day**                | **Task**                                              |
-| ---------------------- | ----------------------------------------------------- |
-| **Monday - Friday** | Backend Projects building, Backend Core concepts reinforcement & DSA Exercise                       |
-| **Saturday**  | Javascript Exercise & Financial study  |
+| **Day**             | **Task**                                                                      |
+| ------------------- | ----------------------------------------------------------------------------- |
+| **Monday - Friday** | Backend Projects building, Backend Core concepts reinforcement & DSA Exercise |
+| **Saturday**        | Javascript Exercise & Financial study                                         |
 
 # Generic Development Plan Guide
 
