@@ -4,9 +4,9 @@ Weekly Routine
 | ------------------- | ----------------------------------------------------------------------------- |
 | **Monday - Tuesday** | Projects building & DSA Exercise |
 | **Wednesday - Friday** | Project building & Backend logic training|
-| **Saturday**        | Javascript Exercise & Financial study                                         |
+| **Saturday**        | Javascript Exercise & Backend core concepts training.                                    |
 
-Extra study: During your free time, train **Backend Core Concepts.**
+Extra study: During your free time, train **Finance**
 
 # Generic Development Plan Guide
 
