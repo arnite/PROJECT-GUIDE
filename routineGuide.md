@@ -6,7 +6,7 @@ Weekly Routine
 | **Wednesday - Friday** | Project building & Backend logic training|
 | **Saturday**        | Javascript Exercise & Financial study                                         |
 
-Extra study: During your free time, train Backend Core Concepts.
+Extra study: During your free time, train **Backend Core Concepts.**
 
 # Generic Development Plan Guide
 
