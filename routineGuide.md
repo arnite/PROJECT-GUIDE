@@ -128,13 +128,62 @@ Sharpen your architectural and implementation foundations:
 > ✅ Stick to this routine weekly, and track your growth across DSA fluency, backend implementation confidence, and real-world API design mastery.
 
 
-## 📅 DevOps Engineering Training (Weekly Routine)
+# 🛠️ DevOps Engineering Weekly Training Plan
 
-| **Day**             | **Focus Area**                                                                            |
-|---------------------|--------------------------------------------------------------------------------------------|
-| **Monday - Tuesday** | 🚀 **CI/CD, App Deployment & IaC**<br>- Set up CI/CD pipelines (GitHub Actions, Jenkins)<br>- Deploy Node.js apps to cloud VM (Ubuntu)<br>- Configure NGINX as a reverse proxy + HTTPS with Let's Encrypt<br>- Use PM2 for Node process management<br>- Provision servers using Terraform or Ansible |
-| **Wednesday - Friday** | 🐳 **Containers, Cloud & Monitoring**<br>- Docker & Docker Compose<br>- Kubernetes basics with Minikube or kind<br>- Logging/monitoring with Prometheus, Grafana, Loki or ELK |
-| **Saturday**         | 🧠 **DevOps Core Concepts & Scripting**<br>- Bash or Python scripting for automation<br>- Linux commands, system management<br>- Core DevOps concepts (scalability, automation, observability) |
+A structured weekly training routine for developing practical DevOps skills — including deployment, automation, monitoring, infrastructure, and scripting. The focus is on mastering tools and workflows used in real-world production environments.
+
+---
+
+## 🗓️ Weekly Schedule Overview
+
+| **Day**              | **Focus**                                                                                 |
+|----------------------|--------------------------------------------------------------------------------------------|
+| **Monday - Tuesday** | 🚀 **CI/CD, App Deployment & IaC**  <br>- Set up CI/CD pipelines (GitHub Actions, Jenkins)  <br>- Deploy Node.js apps to cloud VM (Ubuntu)  <br>- Configure NGINX as reverse proxy + HTTPS (Let's Encrypt)  <br>- Use PM2 for process management  <br>- Provision servers with Terraform or Ansible |
+| **Wednesday - Friday** | 🐳 **Containers, Cloud & Monitoring**  <br>- Docker & Docker Compose  <br>- Kubernetes basics (Minikube, kind)  <br>- Monitoring/logging (Prometheus, Grafana, Loki, ELK stack) |
+| **Saturday**         | 🧠 **Core DevOps Concepts & Scripting**  <br>- Linux fundamentals & Bash scripting  <br>- Python automation scripts  <br>- Core concepts: scalability, automation, observability |
+
+---
+
+## 🔧 Key Tools & Topics Covered
+
+- **CI/CD**: GitHub Actions, Jenkins pipelines, deployment automation
+- **App Deployment**: Node.js on Ubuntu, NGINX reverse proxy, HTTPS with Let's Encrypt
+- **Process Management**: PM2 (for running Node.js apps in production)
+- **Server Provisioning**: Ubuntu setup, SSH, cloud deployment, IaC with Terraform and Ansible
+- **Containers**: Docker images, Dockerfiles, Docker Compose
+- **Orchestration**: Kubernetes (local via Minikube or kind)
+- **Monitoring & Logging**: Prometheus, Grafana, Loki, ELK stack (Elasticsearch, Logstash, Kibana)
+- **Linux & Scripting**: Shell commands, Bash scripting, cron jobs, basic Python automation
+- **Cloud Platforms (Optional)**: AWS (EC2, IAM, S3), GCP, Azure
+
+---
+
+## 🧠 Saturday Focus – DevOps Core Concepts
+
+- **Linux Fundamentals** – File permissions, processes, networking, systemctl, SSH
+- **Shell & Bash Scripting** – Automate tasks like deployments, backups, user setup
+- **Python for DevOps** – Writing scripts for monitoring, data parsing, etc.
+- **CI/CD Concepts** – Pipelines, triggers, build/test/deploy stages
+- **Infrastructure as Code (IaC)** – Automate infra with Terraform/Ansible
+- **Observability** – Logging, monitoring, metrics, alerts
+- **Scalability & Resilience** – Load balancing, failover, container scaling
+- **Security Concepts** – SSH, firewalls, SSL, environment isolation, secret handling
+
+---
+
+## 🛠️ Suggested Mini Projects (Optional)
+
+- Deploy a Node.js app to a cloud VM with HTTPS and PM2
+- Create a CI/CD pipeline to test and deploy on push
+- Dockerize a backend app and run with Docker Compose
+- Set up a local Kubernetes cluster and deploy a microservice
+- Configure Prometheus + Grafana to monitor system metrics
+- Write Bash scripts to automate NGINX install and SSL cert renewal
+
+---
+
+> 💡 Tip: Pair each tool or concept with a hands-on project to cement your understanding.
+> Document your workflow like a real DevOps engineer — write logs, automate checks, and track configurations.
 
 
 
