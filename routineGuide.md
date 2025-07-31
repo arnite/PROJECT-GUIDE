@@ -1,4 +1,4 @@
-Backend Weekly Routine
+Backend Engineering Training (Weekly Routine)
 
 | **Day**             | **Task**                                                                      |
 | ------------------- | ----------------------------------------------------------------------------- |
