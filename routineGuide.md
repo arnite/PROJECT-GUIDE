@@ -1,10 +1,22 @@
-Backend Engineering Training (Weekly Routine)
+## 📅 Backend Engineering Training (Weekly Routine)
 
 | **Day**             | **Task**                                                                      |
 | ------------------- | ----------------------------------------------------------------------------- |
 | **Monday - Tuesday** | Projects building & DSA Exercise |
 | **Wednesday - Friday** | Project building & Backend logic training|
 | **Saturday**        | Javascript Exercise & Backend core concepts training.                                    |
+
+
+## 📅 DevOps Engineering Training (Weekly Routine)
+
+| **Day**             | **Focus Area**                                                                            |
+|---------------------|--------------------------------------------------------------------------------------------|
+| **Monday - Tuesday** | 🚀 **CI/CD & Infrastructure as Code (IaC)**<br>- Set up CI/CD pipelines (e.g., GitHub Actions, Jenkins)<br>- Write IaC using Terraform or Ansible |
+| **Wednesday - Friday** | 🐳 **Containers, Cloud & Monitoring**<br>- Docker & Docker Compose<br>- Kubernetes basics with Minikube or kind<br>- Logging/monitoring with Prometheus, Grafana, Loki or ELK |
+| **Saturday**         | 🧠 **DevOps Core Concepts & Scripting**<br>- Bash or Python scripting for automation<br>- Linux commands, system management<br>- Core DevOps concepts (scalability, automation, observability) |
+
+
+
 
 Extra study: During your free time, train **Finance**
 
