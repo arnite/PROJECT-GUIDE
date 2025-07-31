@@ -11,7 +11,7 @@
 
 | **Day**             | **Focus Area**                                                                            |
 |---------------------|--------------------------------------------------------------------------------------------|
-| **Monday - Tuesday** | 🚀 **CI/CD & Infrastructure as Code (IaC)**<br>- Set up CI/CD pipelines (e.g., GitHub Actions, Jenkins)<br>- Write IaC using Terraform or Ansible |
+| **Monday - Tuesday** | 🚀 **CI/CD, App Deployment & IaC**<br>- Set up CI/CD pipelines (GitHub Actions, Jenkins)<br>- Deploy Node.js apps to cloud VM (Ubuntu)<br>- Configure NGINX as a reverse proxy + HTTPS with Let's Encrypt<br>- Use PM2 for Node process management<br>- Provision servers using Terraform or Ansible |
 | **Wednesday - Friday** | 🐳 **Containers, Cloud & Monitoring**<br>- Docker & Docker Compose<br>- Kubernetes basics with Minikube or kind<br>- Logging/monitoring with Prometheus, Grafana, Loki or ELK |
 | **Saturday**         | 🧠 **DevOps Core Concepts & Scripting**<br>- Bash or Python scripting for automation<br>- Linux commands, system management<br>- Core DevOps concepts (scalability, automation, observability) |
 
