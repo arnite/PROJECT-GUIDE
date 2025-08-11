@@ -14,7 +14,7 @@ Adapt these steps for your chosen framework, language, and database technology.
 
 ## 2. Apply Security Middleware
 
-- Implement HTTP header security (e.g., preventing clickjacking, MIME sniffing, XSS protection).
+- Implement HTTP header security (e.g, preventing clickjacking, MIME sniffing, XSS protection).
 - Consider tools or built-in functions that enforce secure HTTP headers.
 
 ---
