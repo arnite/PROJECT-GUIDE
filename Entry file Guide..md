@@ -1,44 +1,67 @@
-# Guide for Creating app.js (Entry Point for Backend App)
+# Backend Abstract Implementation Guide
 
-## 1. Load Environment Variables
+## Error Handling
 
-- Use `dotenv` to load environment variables from `.env` file.
+### Purpose
 
-## 2. Initialize the App
+Ensure that errors occurring anywhere in the backend are consistently caught, classified, and sent to the client with the right level of detail depending on the environment (development vs production).
 
-- Import `express` and create an `app` instance.
+---
 
-## 3. Set Up Security Middleware
+### 1. Create a Generic Error Wrapper for Async Functions
 
-- Use `helmet` to configure security headers.
-- Enable `cors` for cross-origin requests.
+**Goal:** Avoid repetitive `try/catch` in every async route or controller.
 
-## 4. Implement Rate Limiting
+**Implementation Steps:**
 
-- Define rate limiting settings (e.g., 100 requests per hour per IP).
-- Apply it to API routes (`/api`).
+1. Define a wrapper function that accepts another function (`fn`) as a parameter.
+2. Return a new function that calls the original function and ensures any rejected promise or thrown error is passed to the global error handler.
+3. Use this wrapper around all async route handlers.
 
-## 5. Configure Middleware for Request Handling
+---
 
-- Use `express.json({ limit: '10kb' })` to parse request bodies and limit payload size.
-- Sanitize data against NoSQL injection (`express-mongo-sanitize`).
-- Sanitize data against XSS .
-- Prevent HTTP parameter pollution.
-- Enable response compression.
+### 2. Define a Custom Error Class
 
-## 6. Configure Logging (Development Mode Only)
+**Goal:** Differentiate between **operational errors** (expected, safe to show to clients) and **programming errors** (unexpected, should be hidden).
 
-- Use `morgan('dev')` if `NODE_ENV` is set to `development`.
+**Implementation Steps:**
 
-## 7. Define Routes
+1. Extend the base error type of the chosen language.
+2. Accept:
+   - **Message** — description of the error.
+   - **Status code** — numerical HTTP status.
+3. Automatically determine a `status` string based on status code (e.g., `"fail"` for client errors, `"error"` for server errors).
+4. Include a flag `isOperational` to mark errors that are safe to send to the client.
+5. Ensure stack traces are captured for debugging.
 
-## 8. Handle Undefined Routes
+---
 
-- Implement a catch-all route (`app.all('*')`) to handle non-existent endpoints.
-- Return a standardized error message using a custom error class.
+### 3. Create Environment-Specific Error Responses
 
-## 9. Implement Global Error Handling
+- **Development Mode:**
+  - Include full error object, message, and stack trace for debugging.
+- **Production Mode:**
+  - For operational errors: return only the status and safe message.
+  - For unexpected errors: return a generic message like “Something went wrong” without exposing internal details.
 
-- Use a centralized error handling middleware to handle application-wide errors.
+---
 
-## 10. Start the Server
+### 4. Implement the Global Error Handler
+
+**Goal:** Centralize error response logic.
+
+**Implementation Steps:**
+
+1. Set default `statusCode` (500) and `status` (“error”) if not provided.
+2. Check current environment mode (`development` or `production`).
+3. Call the appropriate response function (development or production).
+4. Always send a valid HTTP response to the client.
+
+---
+
+### 5. Usage Guidelines
+
+- Wrap all async controllers/routes with the async error wrapper.
+- Throw the custom error type for known/expected errors.
+- Never send stack traces or sensitive error details in production.
+- Log all errors internally for monitoring.
