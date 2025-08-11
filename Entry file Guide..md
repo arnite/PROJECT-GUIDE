@@ -1,67 +1,89 @@
-# Backend Abstract Implementation Guide
+# Backend Application Entry File — Abstract Implementation Guide
 
-## Error Handling
-
-### Purpose
-
-Ensure that errors occurring anywhere in the backend are consistently caught, classified, and sent to the client with the right level of detail depending on the environment (development vs production).
+This guide outlines the core steps and best practices for initializing a backend application in a language-agnostic way.  
+Adapt these steps for your chosen framework, language, and database technology.
 
 ---
 
-### 1. Create a Generic Error Wrapper for Async Functions
+## 1. Load Environment Variables
 
-**Goal:** Avoid repetitive `try/catch` in every async route or controller.
-
-**Implementation Steps:**
-
-1. Define a wrapper function that accepts another function (`fn`) as a parameter.
-2. Return a new function that calls the original function and ensures any rejected promise or thrown error is passed to the global error handler.
-3. Use this wrapper around all async route handlers.
+- Load configuration values (e.g., port, database URL, secret keys) from a secure `.env` file or environment variables.
+- Ensure secrets are **never** hardcoded in the codebase.
 
 ---
 
-### 2. Define a Custom Error Class
+## 2. Apply Security Middleware
 
-**Goal:** Differentiate between **operational errors** (expected, safe to show to clients) and **programming errors** (unexpected, should be hidden).
-
-**Implementation Steps:**
-
-1. Extend the base error type of the chosen language.
-2. Accept:
-   - **Message** — description of the error.
-   - **Status code** — numerical HTTP status.
-3. Automatically determine a `status` string based on status code (e.g., `"fail"` for client errors, `"error"` for server errors).
-4. Include a flag `isOperational` to mark errors that are safe to send to the client.
-5. Ensure stack traces are captured for debugging.
+- Implement HTTP header security (e.g., preventing clickjacking, MIME sniffing, XSS protection).
+- Consider tools or built-in functions that enforce secure HTTP headers.
 
 ---
 
-### 3. Create Environment-Specific Error Responses
+## 3. Enable Cross-Origin Resource Sharing (CORS)
 
-- **Development Mode:**
-  - Include full error object, message, and stack trace for debugging.
-- **Production Mode:**
-  - For operational errors: return only the status and safe message.
-  - For unexpected errors: return a generic message like “Something went wrong” without exposing internal details.
+- Configure CORS to allow or restrict cross-origin requests based on project requirements.
+- Limit origins in production to trusted domains.
 
 ---
 
-### 4. Implement the Global Error Handler
+## 4. Implement Rate Limiting
 
-**Goal:** Centralize error response logic.
-
-**Implementation Steps:**
-
-1. Set default `statusCode` (500) and `status` (“error”) if not provided.
-2. Check current environment mode (`development` or `production`).
-3. Call the appropriate response function (development or production).
-4. Always send a valid HTTP response to the client.
+- Restrict the number of requests per client within a defined timeframe to prevent abuse or DDoS attacks.
+- Customize the max requests, time window, and response message.
 
 ---
 
-### 5. Usage Guidelines
+## 5. Parse Incoming Request Data
 
-- Wrap all async controllers/routes with the async error wrapper.
-- Throw the custom error type for known/expected errors.
-- Never send stack traces or sensitive error details in production.
-- Log all errors internally for monitoring.
+- Set up JSON body parsing with a size limit to prevent large payload attacks.
+- Ensure compatibility with other formats if needed (form-data, URL-encoded).
+
+---
+
+## 6. Data Sanitization
+
+- Remove potentially malicious input (e.g., NoSQL injection, cross-site scripting payloads).
+- Prevent query parameter pollution.
+
+---
+
+## 7. Response Compression
+
+- Enable compression to reduce response size and improve performance.
+
+---
+
+## 8. Logging
+
+- Use a logging mechanism with different configurations for **development** and **production**.
+- Include request details (method, URL, status code, response time) in logs.
+
+---
+
+## 9. Define Routes
+
+- Set up a **test route** to confirm that the server is running.
+- Define the main application routes (e.g., `/users`, `/products`), linking them to corresponding route handlers.
+
+---
+
+## 10. Handle Invalid Routes
+
+- Catch requests to undefined routes.
+- Return a standardized error response with a suitable HTTP status code (e.g., 404).
+
+---
+
+## 11. Global Error Handling
+
+- Attach a global error-handling mechanism to process all errors in a uniform way.
+- Differentiate between operational errors and unknown failures.
+
+---
+
+## 12. Start the Server
+
+- Start listening on the defined port.
+- Log a message confirming the application is running, along with the environment (development, production).
+
+---

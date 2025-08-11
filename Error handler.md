@@ -1,255 +1,67 @@
-# Guide for Implementing Error Handling in Express.js
+# Backend Abstract Implementation Guide
 
-## 1. Create a Custom Error Class
+## Error Handling
 
-Define a reusable error class (`AppError`) to handle application-specific errors.
+### Purpose
 
-### Features:
+Ensure that errors occurring anywhere in the backend are consistently caught, classified, and sent to the client with the right level of detail depending on the environment (development vs production).
 
-- Extends the built-in `Error` class.
-- Accepts `message` and `statusCode` as parameters.
-- Sets an `isOperational` flag for controlled errors.
+---
 
-### Implementation (`utils/appError.js`):
+### 1. Create a Generic Error Wrapper for Async Functions
 
-```javascript
-class AppError extends Error {
-  constructor(message, statusCode) {
-    super(message);
-    this.statusCode = statusCode;
-    this.status = `${statusCode}`.startsWith("4") ? "fail" : "error";
-    this.isOperational = true;
-    Error.captureStackTrace(this, this.constructor);
-  }
-}
+**Goal:** Avoid repetitive `try/catch` in every async route or controller.
 
-module.exports = AppError;
-```
+**Implementation Steps:**
 
-## 2. Implement an Async Error Wrapper
+1. Define a wrapper function that accepts another function (`fn`) as a parameter.
+2. Return a new function that calls the original function and ensures any rejected promise or thrown error is passed to the global error handler.
+3. Use this wrapper around all async route handlers.
 
-Express does not catch errors in `async/await` functions by default.
-Create a function (`catchAsync`) to wrap async route handlers and pass errors to the next middleware.
+---
 
-### Implementation (`utils/catchAsync.js`):
+### 2. Define a Custom Error Class
 
-```javascript
-module.exports = (fn) => {
-  return (req, res, next) => {
-    fn(req, res, next).catch(next);
-  };
-};
-```
+**Goal:** Differentiate between **operational errors** (expected, safe to show to clients) and **programming errors** (unexpected, should be hidden).
 
-## 3. Create an Error Handling Middleware
+**Implementation Steps:**
 
-Define a global error handler (`errorController.js`) to manage all application errors.
+1. Extend the base error type of the chosen language.
+2. Accept:
+   - **Message** — description of the error.
+   - **Status code** — numerical HTTP status.
+3. Automatically determine a `status` string based on status code (e.g., `"fail"` for client errors, `"error"` for server errors).
+4. Include a flag `isOperational` to mark errors that are safe to send to the client.
+5. Ensure stack traces are captured for debugging.
 
-### Features:
+---
 
-Differentiates between development and production modes.
-
-### Implementation (`middleware/errorController.js`):
-
-```javascript
-const AppError = require("../utils/appError");
-
-// Handle Mongoose CastError (invalid ObjectId)
-const handleCastError = (err) => {
-  const message = `Invalid ${err.path}: ${err.value}`;
-  return new AppError(message, 400);
-};
-
-// Handle Duplicate Field Errors (MongoDB unique constraint)
-const handleDuplicateField = (err) => {
-  const message = `Duplicate field value: ${Object.values(err.keyValue).join(
-    ", "
-  )}. Please use another value!`;
-  return new AppError(message, 400);
-};
-
-// Handle Validation Errors
-const handleValidationError = (err) => {
-  const errors = Object.values(err.errors).map((el) => el.message);
-  const message = `Invalid input data: ${errors.join(". ")}`;
-  return new AppError(message, 400);
-};
-
-// Send detailed errors in development mode
-const sendErrorDev = (err, res) => {
-  res.status(err.statusCode).json({
-    status: err.status,
-    message: err.message,
-    stack: err.stack,
-    error: err,
-  });
-};
-
-// Send generic errors in production mode
-const sendErrorProd = (err, res) => {
-  if (err.isOperational) {
-    res.status(err.statusCode).json({
-      status: err.status,
-      message: err.message,
-    });
-  } else {
-    console.error("ERROR 💥", err);
-    res.status(500).json({
-      status: "error",
-      message: "Something went wrong!",
-    });
-  }
-};
-
-// Main error handling middleware
-module.exports = (err, req, res, next) => {
-  err.statusCode = err.statusCode || 500;
-  err.status = err.status || "error";
-
-  if (process.env.NODE_ENV === "development") {
-    sendErrorDev(err, res);
-  } else if (process.env.NODE_ENV === "production") {
-    let error = Object.assign({}, err);
-    if (error.name === "CastError") error = handleCastError(error);
-    if (error.code === 11000) error = handleDuplicateField(error);
-    if (error.name === "ValidationError") error = handleValidationError(error);
-    sendErrorProd(error, res);
-  }
-};
-```
-
-## 4. Implement Error Handling in Routes
-
-Use the `catchAsync` function to handle async errors and `AppError` to throw errors in controllers.
-
-### Example (`controllers/userController.js`):
-
-```javascript
-const catchAsync = require("../utils/catchAsync");
-const AppError = require("../utils/appError");
-const User = require("../models/userModel");
-
-exports.getUser = catchAsync(async (req, res, next) => {
-  const user = await User.findById(req.params.id);
-  if (!user) {
-    return next(new AppError("User not found!", 404));
-  }
-  res.status(200).json({
-    status: "success",
-    data: { user },
-  });
-});
-```
-
-## 5. Apply Global Error Handler in `app.js`
-
-Import `errorController` and use it as the last middleware in the application.
-
-### Implementation (`app.js`):
-
-```javascript
-const express = require("express");
-const AppError = require("./utils/appError");
-const globalErrorHandler = require("./middleware/errorController");
-
-const app = express();
-app.use(express.json());
-
-// Sample route with an error
-app.get("/error-test", (req, res, next) => {
-  throw new AppError("This is a test error!", 400);
-});
-
-// Handle undefined routes
-app.all("*", (req, res, next) => {
-  next(new AppError(`Can't find ${req.originalUrl} on this server!`, 404));
-});
-
-// Global error handling middleware
-app.use(globalErrorHandler);
-
-module.exports = app;
-```
-
-## 6. Testing Error Handling
-
-### 1. Invalid Route (`/wrong-url`)
-
-#### Request:
-
-```http
-GET /wrong-url
-```
-
-#### Response:
-
-```json
-{
-  "status": "fail",
-  "message": "Can't find /wrong-url on this server!"
-}
-```
-
-### 2. Invalid User ID (`/users/invalid`)
-
-#### Request:
-
-```http
-GET /users/invalid
-```
-
-#### Response:
-
-```json
-{
-  "status": "fail",
-  "message": "Invalid ID: invalid"
-}
-```
-
-### 3. Duplicate Field Error
-
-#### Response:
-
-```json
-{
-  "status": "fail",
-  "message": "Duplicate field value: test@example.com. Please use another value!"
-}
-```
-
-### 4. Validation Error
-
-#### Response:
-
-```json
-{
-  "status": "fail",
-  "message": "Invalid input data: Email is required. Password must be at least 6 characters."
-}
-```
-
-## 7. Switching Between Development and Production
-
-Run the server in:
+### 3. Create Environment-Specific Error Responses
 
 - **Development Mode:**
-  ```bash
-  NODE_ENV=development node server.js
-  ```
+  - Include full error object, message, and stack trace for debugging.
 - **Production Mode:**
-  ```bash
-  NODE_ENV=production node server.js
-  ```
+  - For operational errors: return only the status and safe message.
+  - For unexpected errors: return a generic message like “Something went wrong” without exposing internal details.
 
-## 8. Summary
+---
 
-| Component                       | Description                                   |
-| ------------------------------- | --------------------------------------------- |
-| `utils/appError.js`             | Custom error class for operational errors.    |
-| `utils/catchAsync.js`           | Async wrapper function to catch errors.       |
-| `middleware/errorController.js` | Global error handler.                         |
-| `controllers/userController.js` | Example usage of `catchAsync` and `AppError`. |
-| `app.js`                        | Registers error handling middleware.          |
+### 4. Implement the Global Error Handler
 
-By following this guide, you can implement error handling consistently in future projects. 🚀
+**Goal:** Centralize error response logic.
+
+**Implementation Steps:**
+
+1. Set default `statusCode` (500) and `status` (“error”) if not provided.
+2. Check current environment mode (`development` or `production`).
+3. Call the appropriate response function (development or production).
+4. Always send a valid HTTP response to the client.
+
+---
+
+### 5. Usage Guidelines
+
+- Wrap all async controllers/routes with the async error wrapper.
+- Throw the custom error type for known/expected errors.
+- Never send stack traces or sensitive error details in production.
+- Log all errors internally for monitoring.

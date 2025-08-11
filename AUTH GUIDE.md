@@ -1,75 +1,100 @@
-# Guide for Setting Up Authentication (User Model & Auth Controller)
+# Authentication & Authorization Guide (Abstract)
 
-## 1. Define the User Model
+This guide outlines the logical flow for implementing user authentication and authorization in a backend application.  
+It is **not tied to any specific programming language, framework, or database**.
 
-- Use Mongoose to define the User schema.
-- Include key fields:
-  - `name`, `email`, `role`, `password`, `passwordConfirm`, `active`, `passwordChangedAt`, `passwordResetToken`, `passwordResetExpires`.
-- Apply validation for:
-  - `email`: must be unique and a valid email.
-  - `password`: minimum length of 8 and required confirmation.
-  - `role`: enum values (`user`, `admin`, `superAdmin`).
+---
 
-### 1.1. Mongoose schema options
+## 1. Token Generation
 
-| **Option**    | **Purpose**                                                               |
-| ------------- | ------------------------------------------------------------------------- |
-| **type**      | Specifies the data type of the field                                      |
-| **required**  | Makes the field mandatory                                                 |
-| **unique**    | Ensures no two users have the same email (creates a unique index)         |
-| **lowercase** | Converts email to lowercase before saving                                 |
-| **validate**  | Adds custom validation logic (email format and password match)            |
-| **enum**      | Restricts the role to predefined values: user, admin, superAdmin          |
-| **default**   | Provides a fallback value when none is given                              |
-| **select**    | Hides these fields by default when querying the user                      |
-| **minlength** | Ensures password is at least 8 characters                                 |
-| **trim**      | Removes leading/trailing spaces in String fields (helps avoid dirty data) |
+- Define a method to create an authentication token (e.g., JWT or similar).
+- Token should include a unique user identifier in its payload.
+- Token should have an expiration time for security.
 
-## 2. Generate JWT Tokens
+---
 
-- Create `signToken(id)` to generate a JWT using the user’s `id` with a secret and expiration from `.env`.
+## 2. Sending Tokens with Responses
 
-## 3. Sign Up Users (`signUp`)
+- After successful login or signup, create a token for the user.
+- Remove sensitive fields (e.g., password) from the output.
+- Send both the token and user data in the response.
 
-- Create a new user using the provided details.
-- Send a welcome email.
-- Generate a JWT token and return it along with user details.
+---
 
-## 4. Log In Users (`login`)
+## 3. User Signup
 
-- Verify the user exists.
-- Compare the input password with the hashed password in the database.
-- If authentication is successful, send back a JWT token.
+- Accept required fields (e.g., name, email, password, password confirmation) from the request.
+- Create a new user record in the database.
+- Optionally send a welcome email after signup.
+- Return a token along with sanitized user data.
 
-## 5. Protect Routes (`protect`)
+---
 
-- Extract and verify the JWT token from headers.
-- Ensure the user still exists.
-- Confirm that the user has not changed their password after the token was issued.
-- Attach the authenticated user to `req.user` for further use.
+## 4. User Login
 
-## 6. Restrict Access Based on Roles (`restrictTo`)
+- Extract email and password from the request.
+- If either is missing, return an error.
+- Check if a user with the provided email exists.
+- Verify the provided password against the stored one.
+- If verification fails, return an error.
+- If successful, return a token and user data.
 
-- Check if the authenticated user’s role matches allowed roles.
-- If unauthorized, return a `403 Forbidden` error.
+---
 
-## 7. Implement Password Reset Flow
+## 5. Route Protection (Authentication Middleware)
 
-### **Forgot Password (`forgotPassword`)**
+- Check if the request contains a valid token (e.g., in the `Authorization` header).
+- If missing or invalid, return an error.
+- Decode and verify the token.
+- Confirm that the user still exists in the database.
+- Ensure the user has not changed their password after the token was issued.
+- Attach the user object to the request for downstream access.
 
-- Find the user by email.
-- Generate a password reset token.
-- Send the token to the user’s email.
+---
 
-### **Reset Password (`resetPassword`)**
+## 6. Role-Based Authorization
 
-- Verify the reset token and its expiration.
-- Allow the user to set a new password.
-- Save the new password and invalidate the reset token.
-- Log the user in by sending a new JWT.
+- Accept an array of allowed roles for a given route.
+- Check if the authenticated user’s role is in the allowed list.
+- If not, return an authorization error.
 
-## 8. Allow Users to Update Password (`updateMyPassword`)
+---
 
-- Verify the current password before allowing a change.
-- Update the password and hash it.
-- Send a new JWT token to log the user in with the new credentials.
+## 7. Forgot Password
+
+- Accept an email address from the request.
+- Check if a user with that email exists.
+- Generate a one-time password reset token.
+- Save the token and its expiration time in the database.
+- Send the reset token to the user via email with a link to reset their password.
+
+---
+
+## 8. Reset Password
+
+- Accept a reset token and new password details from the request.
+- Hash the provided token and check it against the stored one.
+- Ensure the token has not expired.
+- If valid, update the user’s password and remove the reset token fields.
+- Log the user in by generating and sending a new token.
+
+---
+
+## 9. Update Password (Authenticated Users)
+
+- Require the current password and the new password.
+- Verify that the provided current password matches the stored one.
+- If correct, update the password.
+- Return a new authentication token after successful update.
+
+---
+
+## 10. Security Considerations
+
+- Always hash passwords before storing them.
+- Use HTTPS in production.
+- Set token expiration times and refresh strategies.
+- Invalidate tokens when passwords are changed.
+- Store secret keys securely.
+
+---
